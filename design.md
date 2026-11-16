@@ -32,6 +32,7 @@ No new content; only changes to how existing pages are built and described.
 12. **Co-host badge (2026-11-11)**: the "Build Your Knowledge Agent" card (latest completed workshop) shows a playful green sticker "Guess who co-hosted? Me! 🙌" under its title, with the same pop-in / wave / hover-wiggle motion as the podcast guest sticker (item 13).
 13. **Playful guest sticker (2026-11-11)**: on MAP Connect podcast episode 03 (Yangyang is the guest) the badge reads "Guess who? It’s me! 👋" (one line, also on phones) as a tilted gold sticker that pops in, waves and wiggles on hover. Colour rule for the podcast cards: purple = podcast (icon, eyebrow, CTA), gold = "this one is me" (border + sticker only). Card width on phones stays 88vw (owner prefers the original shape). All motion is off under prefers-reduced-motion.
 14. **Apache Doris link (2026-11-11)**: added to Fun → "Creative Systems I’m Exploring" as the first card (third-party tools go there, not in "Made by friends").
+15. **AuraFlow launched (2026-11-16)**: the Home Studio IoT card (AuraFlow) moves from "Under discussion / Contract discussions underway" to "Launched / Project launched" with a green rocket status pill.
 
 Not done (needs owner or design decision): undeploy the unused `knowledge-agent-interest` Apps Script; self-host fonts (372 KB, also fixes the flaky build); privacy page for GA and form data; colour contrast of the orange home heading (#ed8b00, 2.53:1) and a Fun-page label (#b86632 on #f7eee8, 3.68:1); mobile podcast cards are wider than their shelf and clip on the right.
 

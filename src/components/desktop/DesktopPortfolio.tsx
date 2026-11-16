@@ -31,6 +31,7 @@ import {
   Globe2,
   GraduationCap,
   Headphones,
+  Rocket,
   Mic,
   Heart,
   House,
@@ -1422,18 +1423,18 @@ function Business({ language }: { language: Language }) {
                 />
               </div>
               <div className="venture-copy">
-                <p className="venture-role">{tr(language, "Home Studio · Under discussion", "Home Studio · 洽谈中")}</p>
+                <p className="venture-role">{tr(language, "Home Studio · Launched", "Home Studio · 已启动")}</p>
                 <h4>AuraFlow</h4>
                 <p>
                   {tr(
                     language,
-                    "A home-focused IoT project bringing hardware and software together. Its scope, identity and partnership details are currently under discussion.",
-                    "一个面向家庭场景、结合软硬件的 IoT 智能项目。目前正在洽谈项目范围、品牌方向与合作细节。",
+                    "A home-focused IoT project bringing hardware and software together. The project has now officially launched.",
+                    "一个面向家庭场景、结合软硬件的 IoT 智能项目。项目现已正式启动。",
                   )}
                 </p>
                 <div className="venture-status-pill">
-                  <Clock3 aria-hidden="true" />
-                  {tr(language, "Contract discussions underway", "合同洽谈中")}
+                  <Rocket aria-hidden="true" />
+                  {tr(language, "Project launched", "项目已启动")}
                 </div>
                 <blockquote className="venture-testimonial auraflow-testimonial">
                   <span>{tr(language, "AuraFlow Project Manager Feedback", "AuraFlow 项目经理评价")}</span>

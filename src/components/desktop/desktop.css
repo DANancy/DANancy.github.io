@@ -3315,7 +3315,7 @@
 .venture-status-pill{display:flex;align-items:center;align-self:flex-start;gap:.45rem;margin-top:1rem;padding:.48rem .72rem;border:1px solid #d3b36d;border-radius:999px;background:#fff6d9;color:#79570a;font-family:var(--font-mono);font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .venture-status-pill svg{width:15px;height:15px}
 .auraflow-card{border-style:solid!important;background:#f7f9f8!important}
-.auraflow-card .venture-status-pill{margin-top:1.25rem}
+.auraflow-card .venture-status-pill{margin-top:1.25rem;border-color:#9fd1b6;background:#e9f7ef;color:#1f6b4a}
 .collaborative-section .venture-tags{margin-top:1rem;padding-top:0}
 .collaborative-section .venture-tags span{border:0;background:#c9eee2;color:#28655a}
 @media(max-width:760px){
