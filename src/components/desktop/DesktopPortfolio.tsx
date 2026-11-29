@@ -94,7 +94,7 @@ import ellaLiuPortfolioImage from "@/assets/friends/ella-liu-portfolio.jpg";
 import chlorophyllLearnImage from "@/assets/friends/chlorophyll-learn.jpg";
 import mapXiaohongshuImage from "../../../assets/Make AI Practical Xiaohongshu.png";
 import makeAiPracticalImage from "../../../assets/make_ai_practical.jpg";
-import mapEventPoster from "@/assets/optimized/map-claude-workshop-2026.webp";
+import mapEventPoster from "@/assets/optimized/map-muse-session-2026.webp";
 import aiWorkshopImage from "@/assets/optimized/ai_workshop.webp";
 import workshopFeedbackImage from "@/assets/optimized/workshop_feedback.webp";
 import bookClubSessionOneImage from "@/assets/optimized/book_club_1.webp";
@@ -1843,6 +1843,26 @@ function LearningNext({ language }: { language: Language }) {
       tone: "orange",
     },
     {
+      title: "Claude Forward Deployed Engineer",
+      label: tr(language, "Learning path", "学习路径"),
+      description: tr(
+        language,
+        "Work through Anthropic’s new 11-course FDE path (about 9.5 hours) to learn how to take Claude from a first customer use case to a working pilot, including security and compliance.",
+        "学习 Anthropic 新推出的 FDE 学习路径（11 门课，约 9.5 小时），掌握如何把 Claude 从客户的第一个用例推进到可运行的试点，涵盖安全与合规。",
+      ),
+      topics: [
+        tr(language, "Customer deployment", "客户落地"),
+        tr(language, "Pilot to production", "从试点到生产"),
+        tr(language, "Security & compliance", "安全与合规"),
+      ],
+      href: "https://anthropic-partners.skilljar.com/path/claude-fde",
+      linkLabel: tr(language, "View learning path", "查看学习路径"),
+      secondaryHref: "https://academy.claude.com/courses/claude-platform-101",
+      secondaryLinkLabel: tr(language, "Start free: Claude Platform 101", "免费入门：Claude Platform 101"),
+      icon: GraduationCap,
+      tone: "orange",
+    },
+    {
       title: "Databricks AI Systems",
       label: tr(language, "Platform learning", "平台学习"),
       description: tr(
@@ -2331,8 +2351,8 @@ function Community({ language }: { language: Language }) {
             src={mapEventPoster}
             alt={tr(
               language,
-              "Make AI Practical workshop poster, Claude edition: Done with manual repetitive tasks? Build your AI workflow in 3 hours. Bring your tasks and leave with 2 custom AI tools for finance, ops and HR. Co-hosted by Maggie and Michelle on Sunday 22 November 2026, 1–4pm, at 167 Coleman Parade, Glen Waverley. Only 15 seats; early bird A$99 until 15 November (A$119 after)",
-              "Make AI Practical 工作坊海报（Claude 版）：告别重复的手工任务，3 小时搭建你的 AI 工作流。带上你的任务和难题，带走 2 个定制 AI 工具，适合财务、运营和 HR。由 Maggie 和 Michelle 共同主持，2026 年 11 月 22 日周日下午 1–4 点，Glen Waverley 167 Coleman Parade，仅 15 个名额；11 月 15 日前早鸟价 A$99（原价 A$119）",
+              "Make AI Practical × Muse poster: MAP Muse Session, for Muse users only. Muse use cases: real-world usage and lessons learned. Wednesday 9 December 2026, 8–9pm Melbourne time, online discussion on Google Meet. Scan the WeChat QR code to join the MAP · Muse group",
+              "Make AI Practical × Muse 海报：MAP Muse 专场，仅限 Muse 用户。Muse 使用场景分享：真实用法与踩过的坑。2026 年 12 月 9 日周三晚 8–9 点（墨尔本时间），Google Meet 线上讨论。扫码加入 MAP · Muse 实战群",
             )}
             width={mapEventPoster.width}
             height={mapEventPoster.height}
@@ -2340,7 +2360,7 @@ function Community({ language }: { language: Language }) {
             language={language}
             className="community-event-poster"
           />
-          {!eventIsPast && (
+          {!eventIsPast && mapEvent.registerUrl && (
             <a className="eventbrite-button community-upcoming-cta" href={mapEvent.registerUrl} target="_blank" rel="noreferrer">
               {tr(language, "Register on Eventbrite", "在 Eventbrite 报名")}
               <ExternalLink aria-hidden="true" size={15} />

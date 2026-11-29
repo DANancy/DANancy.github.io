@@ -66,11 +66,11 @@ export const ventures = [
 
 // The event on the Community event card. For a new event, update these fields along with the poster;
 // labels switch from "upcoming" to "latest" automatically once the day is over (Melbourne time).
-export const mapEvent = {
-  date:"2026-11-22",
-  name:"Stop Asking, Start Building: Hands-on Claude Workshop for Ops, Finance & HR",
-  nameZh:"Claude 实战工作坊：3 小时搭建你的 AI 工作流",
-  registerUrl:"https://www.eventbrite.com.au/e/stop-asking-start-building-hands-on-claude-workshop-for-ops-finance-hr-tickets-2003051035568",
+// registerUrl is optional: leave it out when sign-up happens elsewhere (e.g. the WeChat QR on the poster).
+export const mapEvent: { date:string; name:string; nameZh:string; registerUrl?:string } = {
+  date:"2026-12-09",
+  name:"MAP Muse Session: Real-world Muse Use Cases",
+  nameZh:"MAP Muse 专场：Muse 使用场景分享",
 };
 
 export function isEventPast(date: string, now: number) {
