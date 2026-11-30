@@ -35,10 +35,10 @@ export const ventures = [
   {
     title: "Home Essentials",
     titleZh: "Home Essentials",
-    role: "Business Partner · Ecommerce Venture",
+    role: "Business Partner · Ecommerce Business",
     roleZh: "商业合作伙伴 · 电商项目",
     description:
-      "A collaborative ecommerce venture with friends, offering gifts, home decor, craft supplies, and everyday finds. I brought in and initiated the project, shaped the commercial partnership, supported project coordination, and explored potential digital and data-analysis strategies.",
+      "A collaborative ecommerce business with friends, offering gifts, home decor, craft supplies, and everyday finds. I brought in and initiated the project, shaped the commercial partnership, supported project coordination, and explored potential digital and data-analysis strategies.",
     descriptionZh:
       "与朋友共同开展的电商项目，主营精选礼品、家居装饰、手工材料和日常好物。我促成并承接了这一项目，负责沟通商业合作方式、协调项目推进，并构思可行的信息化与数据分析策略。",
     tags: ["Ecommerce", "Partnership Development", "Commercial Collaboration", "Project Coordination", "Digital Strategy"],
@@ -53,13 +53,13 @@ export const ventures = [
   {
     title: "Ren Jun Jewellery",
     titleZh: "仁君珠宝",
-    role: "Venture Partner · Pre-launch Startup",
+    role: "Business Builder · Pre-launch Startup",
     roleZh: "创业合作伙伴 · 筹备中",
     description:
-      "A pre-launch venture exploring AI-enabled management solutions for jewellery retailers. As a venture partner, I lead the data direction, guiding governance, pipelines, quality, and operations while using AI for research, brainstorming, and report prototypes.",
+      "A pre-launch startup exploring AI-enabled management solutions for jewellery retailers. As a business partner, I lead the data direction, guiding governance, pipelines, quality, and operations while using AI for research, brainstorming, and report prototypes.",
     descriptionZh:
       "参与以 AI 赋能珠宝零售经营管理的筹备期创业项目。作为创业合作伙伴，我负责数据方向规划，带领成员推进数据治理、数据管道、数据质量与运维，并用 AI 辅助调研、头脑风暴和报表原型设计。",
-    tags: ["Jewellery Retail", "AI-enabled Operations", "Data Governance", "Data Pipelines", "Data Operations", "Venture Building"],
+    tags: ["Jewellery Retail", "AI-enabled Operations", "Data Governance", "Data Pipelines", "Data Operations", "Business Building"],
     tagsZh: ["珠宝零售", "AI 赋能经营", "数据治理", "数据管道", "数据运维", "创业共建"],
   },
 ];

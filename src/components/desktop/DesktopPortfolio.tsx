@@ -884,13 +884,12 @@ function Overview({
         <span>{tr(language, "hi!", "你好！")}</span>{" "}
         <strong>{tr(language, "i’m Yangyang Cai", "我是蔡阳阳")}</strong>
       </h1>
-      <p className="overview-intro">
-        {tr(
-          language,
-          "Senior Data Engineer and practical AI builder in Melbourne, supporting end-to-end data pipelines and products in renewable energy. Beyond work, I teach, facilitate workshops, run community initiatives, and explore ventures that put data and AI into practice.",
-          "墨尔本高级数据工程师与 AI 实践者，负责可再生能源领域的端到端数据管道与产品支持。工作之外，我通过授课、工作坊、社区运营和商业探索，推动数据与 AI 落地。",
-        )}
-      </p>
+      <ul className="overview-roles" aria-label={tr(language, "What I do", "我在做什么")}>
+        <li className="amber">{tr(language, "Senior Data Engineer", "高级数据工程师")}</li>
+        <li className="cyan">{tr(language, "MAP Board Member", "MAP 董事会成员")}</li>
+        <li className="mint">{tr(language, "AI Lecturer & Mentor", "AI 讲师与导师")}</li>
+        <li className="pink">{tr(language, "Business Builder", "创业实践者")}</li>
+      </ul>
       <div className="overview-actions">
         <button
           className="overview-interest-button"
@@ -964,7 +963,7 @@ function About({ language }: { language: Language }) {
         }
         description={tr(
           language,
-          "Based in Melbourne, I’m a Senior Data Engineer working in renewable energy, an independent mentor and educator, and a community builder. Across data platforms, practical AI, workshops, and shared ventures, I enjoy turning curious ideas into useful things people can genuinely use.",
+          "Based in Melbourne, I’m a Senior Data Engineer working in renewable energy, an independent mentor and educator, and a community builder. Across data platforms, practical AI, workshops, and business building, I enjoy turning curious ideas into useful things people can genuinely use.",
           "我常驻墨尔本，是一名深耕可再生能源领域的高级数据工程师，也独立开展导师辅导与教学，并参与社区和合作项目。无论是数据平台、实用 AI、工作坊还是共同创业，我都喜欢把好奇的想法变成人们真正用得上的成果。",
         )}
       />
@@ -1493,7 +1492,7 @@ function BusinessInterestSection({ language }: { language: Language }) {
      {
        icon: Users,
        title: tr(language, "Build something together", "一起合作做项目"),
-       description: tr(language, "Explore a practical idea, shared venture, or thoughtful collaboration.", "一起探索实用想法、合作项目或共同创业的可能性。"),
+       description: tr(language, "Explore a practical idea, a business to build together, or thoughtful collaboration.", "一起探索实用想法、合作项目或共同创业的可能性。"),
      },
   ];
 
@@ -2512,6 +2511,43 @@ function Community({ language }: { language: Language }) {
           <a
             className="map-podcast-cta"
             href="https://www.xiaoyuzhoufm.com/episode/6ac19d5d195d838e2aed0d2f?s=eyJ1IjogIjY4NTEyNjZkZDFkMzUwNzI2OWJjNzYzYyJ9"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Headphones size={17} aria-hidden="true" />
+            {tr(language, "Listen on Xiaoyuzhou", "在小宇宙收听")}
+            <ExternalLink size={15} aria-hidden="true" />
+          </a>
+        </section>
+        <section className="map-podcast-session" aria-labelledby="map-podcast-title-04">
+          <div className="map-podcast-icon">
+            <Headphones aria-hidden="true" />
+          </div>
+          <div className="map-podcast-copy">
+            <p>{tr(language, "MAP Connect Podcast · Episode 04", "MAP Connect 播客 · 第 04 期")}</p>
+            <h3 id="map-podcast-title-04">
+              {tr(
+                language,
+                "Putting AI into Action",
+                "让 AI 真正行动起来",
+              )}
+            </h3>
+            <p className="map-podcast-description">
+              {tr(
+                language,
+                "AIBUILD founder and CEO Yifei Wang walks through AI projects already in use: forecasting weekly supermarket restocking, answering tenants in WeChat groups late at night, and lowering property management fees, then shares three ways to commercialise AI.",
+                "AIBUILD 创始人兼 CEO Yifei Wang 分享几个已经落地的 AI 项目：预测超市每周补货量、深夜在微信群里先接住租客、降低物业管理费，并总结 AI 商业化的三种思路。",
+              )}
+            </p>
+            <div className="map-podcast-meta">
+              <span><Clock3 aria-hidden="true" />{tr(language, "37 minutes", "37 分钟")}</span>
+              <span><CalendarDays aria-hidden="true" />{tr(language, "Published 27 November 2026", "发布于 2026 年 11 月 27 日")}</span>
+              <span><Presentation aria-hidden="true" />{tr(language, "Host Shan · Guest Yifei Wang", "主持 Shan · 嘉宾 Yifei Wang")}</span>
+            </div>
+          </div>
+          <a
+            className="map-podcast-cta"
+            href="https://www.xiaoyuzhoufm.com/episode/6b07ea75d234c4df1007e4e1"
             target="_blank"
             rel="noreferrer"
           >
