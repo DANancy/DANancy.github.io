@@ -3288,8 +3288,8 @@
 .collaborative-section .venture-family-group .venture-grid>article>.venture-copy{justify-content:flex-start!important}
 .collaborative-section .venture-family-group .venture-grid>article:first-child{--feedback-border:#d8b69f;--feedback-soft:#f8ded0;--feedback-pale:#fff0e8;--feedback-ink:#92593a;--feedback-shadow:#b8795424}
 .collaborative-section .venture-family-group .venture-grid>article:nth-child(2){--feedback-border:#8fb4cf;--feedback-soft:#cfe3f1;--feedback-pale:#e6f2f9;--feedback-ink:#356987;--feedback-shadow:#416f8f24}
-.venture-family-group{margin-top:2rem;padding:1.25rem;border:1px solid #cad8cf;border-radius:24px;background:linear-gradient(145deg,#f7fbf8,#eef5f0)}
-.venture-family-group .venture-grid{margin-top:1.25rem}
+/* Launched projects: no Home Studio box since 2026-12-19, the cards sit directly under the section heading. */
+.venture-family-group{margin-top:0}
 .venture-group-heading{max-width:720px}
 .venture-group-heading>span{display:flex;align-items:center;gap:.42rem;color:var(--desk-green);font-family:var(--font-mono);font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .venture-group-heading>span svg{width:16px;height:16px}
@@ -3319,7 +3319,6 @@
 .collaborative-section .venture-tags{margin-top:1rem;padding-top:0}
 .collaborative-section .venture-tags span{border:0;background:#c9eee2;color:#28655a}
 @media(max-width:760px){
-  .venture-family-group{padding:1rem;border-radius:18px}
   .venture-grid-single{grid-template-columns:1fr}
   .venture-other-group .venture-grid-single>article{grid-template-columns:1fr}
   .venture-other-group .venture-grid-single .venture-preview{height:auto;min-height:0;aspect-ratio:2.18/1;border-right:0;border-bottom:1px solid #d6dfd8}
@@ -3620,3 +3619,35 @@ a:hover .cute-book-heart,a:focus-visible .cute-book-heart{scale:1.35}
 @media(max-width:760px){#next-map-event{scroll-margin-top:24px}}
 .overview-roles{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem;max-width:800px;margin:1.1rem 0 0;padding:0;list-style:none}.overview-roles li{display:inline-flex;align-items:center;gap:.5rem;color:#4a544f;font-size:.98rem;font-weight:600;line-height:1.3;white-space:nowrap}.overview-roles li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}.overview-roles .amber::before{background:#e39a1c}.overview-roles .cyan::before{background:#2a8f88}.overview-roles .mint::before{background:#2e8a5c}.overview-roles .pink::before{background:#e33a54}
 @media(max-width:760px){.overview-roles{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;gap:.55rem 1.1rem}.overview-roles li{font-size:.86rem}}
+/* Business page: Business / Services view switch (design.md #20) */
+.business-view-switch{display:inline-flex;gap:.35rem;margin-top:2.5rem;padding:.3rem;border:1px solid var(--desk-line);border-radius:999px;background:var(--desk-soft)}
+.business-view-switch button{min-height:40px;padding:.5rem 1.25rem;border:0;border-radius:999px;background:transparent;color:var(--desk-green);cursor:pointer;font-family:var(--font-mono);font-size:.72rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase;transition:background-color .2s ease,color .2s ease}
+.business-view-switch button:hover{background:#fff}
+.business-view-switch button[aria-pressed="true"]{background:var(--desk-green);color:#fff}
+.business-view-switch button:focus-visible{outline:3px solid #9cc9b5;outline-offset:2px}
+.ventures-page>section[hidden]{display:none}
+.ventures-page>.business-view-switch+.collaborative-section{margin-top:1.75rem;padding-top:0;border-top:0}
+.ventures-page>.business-view-switch+.collaborative-section[hidden]+.practice-section{margin-top:1.75rem}
+/* Business view cards: name tile for a card without a logo, signed-contract pill, full-width OUDEN card in Home Studio */
+.venture-name-preview{display:grid;place-content:center;gap:.4rem;text-align:center}
+.venture-name-preview strong{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:.08em;color:#1f4d3b}
+.venture-name-preview span{font-family:var(--font-mono);font-size:.72rem;font-weight:800;letter-spacing:.32em;color:#4f7a68}
+.venture-status-pill.venture-status-positive{border-color:#9fd1b6;background:#e9f7ef;color:#1f6b4a}
+.venture-family-group .venture-grid>article.venture-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(220px,40%) minmax(0,1fr)}
+.venture-family-group .venture-grid>article.venture-wide>.venture-preview{height:100%;min-height:320px;aspect-ratio:auto;border-right:1px solid #d6dfd8;border-bottom:0}
+.venture-family-group .venture-grid>article.venture-wide>.venture-copy{justify-content:center!important;padding:2rem}
+.venture-family-group .venture-grid>article.venture-card-ouden{--feedback-border:#cdb48a;--feedback-soft:#efe3cc;--feedback-pale:#f8f1e4;--feedback-ink:#7a5a22;--feedback-shadow:#7a5a2224}
+/* The photo is cropped to the tag. Desktop: the tall column fits it with cover. Phones: the wide box would cut the wordmark, so contain, on the photo's own dark brown. */
+.venture-preview.ouden-preview{position:relative;background:#33240f}
+/* The image button must fill the box, or the img keeps its own ratio and the box clips the bottom (the OUDEN wordmark). */
+.venture-preview.ouden-preview>.venture-expandable-image{position:absolute;inset:0}
+@media(max-width:760px){
+  .venture-family-group .venture-grid>article.venture-wide{grid-template-columns:1fr}
+  .venture-family-group .venture-grid>article.venture-wide>.venture-preview{height:auto;min-height:0;aspect-ratio:2.18/1;border-right:0;border-bottom:1px solid #d6dfd8}
+  .venture-family-group .venture-grid>article.venture-wide>.venture-copy{padding:1.35rem}
+  .venture-preview.ouden-preview .venture-expandable-image img{object-fit:contain}
+}
+/* Summary badges under the Business and Individual headings (design.md #22) */
+.business-summary-badges,.practice-summary-badges{margin-top:1.1rem}
+.business-summary-badges em,.practice-summary-badges em{display:flex;flex-direction:column;font-style:normal;line-height:1.2}
+.business-summary-badges small,.practice-summary-badges small{font-size:.66rem;font-weight:600;opacity:.8}

@@ -23,6 +23,7 @@ const sources = [
   "src/assets/it_takes_two.png",
   "src/assets/Split Fiction.png",
   "src/assets/friends/ken-chen.jpg",
+  "src/assets/ouden-tag.jpg",
 ];
 
 // The orchard backdrop renders full-width on every page, so keep its width and trade a little quality for size.
