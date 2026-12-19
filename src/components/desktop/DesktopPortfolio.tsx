@@ -7,6 +7,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -56,7 +57,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { eventShortcut, independentPractice, isEventPast, mapEvent, navigation, projects, ventures, type DesktopSection } from "@/data/desktop";
+import { businessFaq, businessOpportunities, eventShortcut, independentPractice, practiceStats, isEventPast, mapEvent, navigation, projects, ventures, type DesktopSection, type Venture } from "@/data/desktop";
 import characterImage from "@/assets/web/yangyang-character.webp";
 import aboutCharacter from "@/assets/web/character-about.png";
 import workCharacter from "@/assets/web/character-work.png";
@@ -70,6 +71,7 @@ import bootcampLifecycleImage from "@/assets/web/data-engineering-bootcamp.png";
 import homeEssentialsImage from "@/assets/web/home-essentials.jpg";
 import renJunLogo from "../../../assets/logo.jpg";
 import homeEssentialsTikTokImage from "@/assets/optimized/tiktok.webp";
+import oudenTagImage from "@/assets/optimized/ouden-tag.webp";
 import mercyBookImage from "@/assets/仁慈的关系.jpg";
 import nexusBookImage from "@/assets/智人之上.jpg";
 import alchemistBookImage from "@/assets/牧羊少年奇幻之旅.jpg";
@@ -1261,52 +1263,69 @@ function Work({ language }: { language: Language }) {
   );
 }
 
-function CollaborativeVentureCard({
-  venture,
-  index,
-  language,
-}: {
-  venture: (typeof ventures)[number];
-  index: number;
-  language: Language;
-}) {
+// plain: shown as-is (not click-to-enlarge), e.g. the AuraFlow wordmark from /public.
+const ventureImages: Record<string, { src: StaticImageData; alt: string; altZh: string; logo?: boolean; className?: string } | { plain: true; src: string; width: number; height: number; alt: string; altZh: string; className: string }> = {
+  "home-essentials": { src: homeEssentialsImage, alt: "Home Essentials online store", altZh: "Home Essentials 在线商店" },
+  "ren-jun": { src: renJunLogo, alt: "Ren Jun Jewellery logo", altZh: "仁君珠宝标志", logo: true },
+  auraflow: { plain: true, src: "/assets/auraflow-logo.svg", width: 720, height: 250, alt: "AuraFlow temporary logo", altZh: "AuraFlow 临时标志", className: "venture-placeholder-preview auraflow-preview" },
+  ouden: { src: oudenTagImage, alt: "OUDEN gift tag: Sink into stillness", altZh: "OUDEN 品牌吊牌：Sink into stillness", className: "ouden-preview" },
+};
+
+function ventureById(id: string) {
+  const venture = ventures.find((item) => item.id === id);
+  if (!venture) throw new Error(`Unknown venture: ${id}`);
+  return venture;
+}
+
+// wide: spans the whole grid row, image beside the copy (stacks on phones).
+function CollaborativeVentureCard({ venture, language, wide = false }: { venture: Venture; language: Language; wide?: boolean }) {
   const title = language === "zh" ? venture.titleZh : venture.title;
   const tags = language === "zh" ? venture.tagsZh : venture.tags;
-  const preview = index === 0 ? homeEssentialsImage : renJunLogo;
+  const image = ventureImages[venture.id];
   return (
-    <article>
-      <div className={`venture-preview ${index === 1 ? "venture-logo" : ""}`}>
-        <ExpandableImage
-          src={preview}
-          alt={index === 0 ? tr(language, "Home Essentials online store", "Home Essentials 在线商店") : tr(language, "Ren Jun Jewellery logo", "仁君珠宝标志")}
-          width={preview.width}
-          height={preview.height}
-          sizes="(max-width: 760px) 90vw, 480px"
-          language={language}
-          className="venture-expandable-image"
-        />
-      </div>
+    <article className={`venture-card-${venture.id} ${venture.cardClass ?? ""} ${wide ? "venture-wide" : ""}`}>
+      {image && "plain" in image ? (
+        <div className={`venture-preview ${image.className}`}>
+          <Image src={image.src} alt={language === "zh" ? image.altZh : image.alt} width={image.width} height={image.height} sizes="(max-width: 760px) 90vw, 480px" />
+        </div>
+      ) : image ? (
+        <div className={`venture-preview ${image.logo ? "venture-logo" : ""} ${image.className ?? ""}`}>
+          <ExpandableImage
+            src={image.src}
+            alt={language === "zh" ? image.altZh : image.alt}
+            width={image.src.width}
+            height={image.src.height}
+            sizes="(max-width: 760px) 90vw, 480px"
+            language={language}
+            className="venture-expandable-image"
+          />
+        </div>
+      ) : (
+        // No logo yet: a name tile stands in until one is ready.
+        <div className="venture-preview venture-placeholder-preview venture-name-preview" aria-hidden="true">
+          <strong>{venture.titleZh}</strong>
+          <span>{venture.title}</span>
+        </div>
+      )}
       <div className="venture-copy">
         <p className="venture-role">{language === "zh" ? venture.roleZh : venture.role}</p>
         <h4>{title}</h4>
         <p>{language === "zh" ? venture.descriptionZh : venture.description}</p>
-        <blockquote className="venture-testimonial">
-          <span>{tr(language, "Business partner feedback", "商业合作伙伴评价")}</span>
-          <p>
-            “{index === 0
-              ? tr(language, "Consistently professional and highly efficient in moving work forward.", "专业且高效。")
-              : tr(language, "A highly proactive, self-directed, and dependable business partner.", "超级积极，自驱力无敌，超级靠谱的好伙伴。") }”
-          </p>
-        </blockquote>
-        {index === 1 && (
-          <blockquote className="venture-testimonial venture-testimonial-secondary">
-            <span>{tr(language, "Business partner feedback", "商业合作伙伴评价")}</span>
-            <p>“{tr(language, "A trusted data specialist who brings exceptional reliability to teamwork and communicates with clarity and ease.", "数据方面的专家，团队合作靠谱极了，沟通也非常顺畅。") }”</p>
-          </blockquote>
+        {venture.stage === "launched" && (
+          <div className="venture-status-pill venture-status-positive">
+            <Rocket aria-hidden="true" />
+            {tr(language, "Project launched", "项目已启动")}
+          </div>
         )}
+        {venture.quotes?.map((quote, quoteIndex) => (
+          <blockquote key={quote.text} className={`venture-testimonial ${quoteIndex > 0 ? "venture-testimonial-secondary" : ""}`}>
+            <span>{language === "zh" ? quote.labelZh : quote.label}</span>
+            <p>“{language === "zh" ? quote.textZh : quote.text}”</p>
+          </blockquote>
+        ))}
         {venture.href && <ProjectVisitLink href={venture.href}>{language === "zh" ? venture.linkLabelZh : venture.linkLabel} <ExternalLink aria-hidden="true" size={14} /></ProjectVisitLink>}
         {venture.secondaryHref && <ProjectVisitLink href={venture.secondaryHref}>{language === "zh" ? venture.secondaryLinkLabelZh : venture.secondaryLinkLabel} <ExternalLink aria-hidden="true" size={14} /></ProjectVisitLink>}
-        {index === 0 && (
+        {venture.id === "home-essentials" && (
           <div className="venture-tiktok-preview">
             <div className="venture-tiktok-copy">
               <span>TikTok</span>
@@ -1329,7 +1348,33 @@ function CollaborativeVentureCard({
   );
 }
 
+// Anchors inside the Individual view (also listed in public/llms.txt).
+const SERVICES_VIEW_ANCHORS = ["mentoring", "bootcamp", "workshops", "business-view-practice"];
+
 function Business({ language }: { language: Language }) {
+  const [view, setView] = useState<"business" | "services">("business");
+  const views = [
+    { id: "business", label: tr(language, "Business", "合作创业"), controls: "business-view-collaborative" },
+    { id: "services", label: tr(language, "Individual", "个人服务"), controls: "business-view-practice" },
+  ] as const;
+  // Deep links such as /business/#bootcamp open the Individual view. Layout effect: the view is
+  // switched before paint, so the window's own deep-link scroll finds the section visible.
+  useLayoutEffect(() => {
+    const showServicesForHash = () => {
+      if (!SERVICES_VIEW_ANCHORS.includes(window.location.hash.slice(1))) return false;
+      setView("services");
+      return true;
+    };
+    showServicesForHash();
+    const onHashChange = () => {
+      if (!showServicesForHash()) return;
+      requestAnimationFrame(() => {
+        document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" });
+      });
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
   return (
     <div className="window-page ventures-page">
       <PageIntro
@@ -1338,10 +1383,54 @@ function Business({ language }: { language: Language }) {
          description={tr(language, "My independent professional services alongside businesses I help build and operate with friends and partners.", "这里展示我的独立专业服务，以及与朋友和伙伴共同建设、参与经营的商业项目。")}
        />
        <BusinessInterestSection language={language} />
-       <section className="practice-section" aria-labelledby="practice-title">
+       <div className="business-view-switch" role="group" aria-label={tr(language, "Choose a view", "选择查看内容")}>
+        {views.map((item) => (
+          <button
+            type="button"
+            key={item.id}
+            aria-pressed={view === item.id}
+            aria-controls={item.controls}
+            onClick={() => setView(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+       <section id="business-view-collaborative" className="collaborative-section" aria-labelledby="collaborative-title" hidden={view !== "business"}>
+        <header className="ventures-heading">
+          <span>{tr(language, "Collaborative Businesses", "合作创业项目")}</span>
+          <h2 className="section-heading" id="collaborative-title">{tr(language, "Businesses built together.", "与伙伴一起建设的项目。")}</h2>
+          <div className="practice-impact-badges business-summary-badges" aria-label={tr(language, "Business projects at a glance", "项目概览")}>
+            <span><BriefcaseBusiness aria-hidden="true" /><b>{ventures.length}</b><em>{tr(language, "Projects", "个项目")}<small>{tr(language, `+${businessOpportunities} opportunities`, `另有 ${businessOpportunities} 个潜在合作机会`)}</small></em></span>
+            <span><Rocket aria-hidden="true" /><b>{ventures.filter((item) => item.stage === "launched").length}</b>{tr(language, "Launched", "个已启动")}</span>
+            <span><Clock3 aria-hidden="true" /><b>{ventures.filter((item) => item.stage === "in-progress").length}</b>{tr(language, "In progress", "个筹建中")}</span>
+          </div>
+        </header>
+        <div className="venture-family-group">
+          <div className="venture-grid">
+            <CollaborativeVentureCard venture={ventureById("home-essentials")} language={language} />
+            <CollaborativeVentureCard venture={ventureById("auraflow")} language={language} />
+            <CollaborativeVentureCard venture={ventureById("ouden")} language={language} wide />
+          </div>
+        </div>
+        <div className="venture-other-group">
+          <header className="venture-group-heading compact">
+            <span>{tr(language, "Startup Projects", "创业项目")}</span>
+          </header>
+          <div className="venture-grid">
+            <CollaborativeVentureCard venture={ventureById("ren-jun")} language={language} />
+            <CollaborativeVentureCard venture={ventureById("aoma")} language={language} />
+          </div>
+        </div>
+      </section>
+       <section id="business-view-practice" className="practice-section" aria-labelledby="practice-title" hidden={view !== "services"}>
         <header className="ventures-heading">
           <span>{tr(language, "Independent Practice", "独立专业服务")}</span>
           <h2 className="section-heading" id="practice-title">{tr(language, "Mentoring · Teaching · Practical AI", "辅导 · 教学 · 实用 AI")}</h2>
+          <div className="practice-impact-badges practice-summary-badges" aria-label={tr(language, "Teaching at a glance", "教学概览")}>
+            <span><GraduationCap aria-hidden="true" /><b>{practiceStats.bootcampCohorts}</b><em>{tr(language, "Bootcamp cohorts", "期训练营")}<small>{tr(language, `+${practiceStats.bootcampUpcoming} upcoming`, `+${practiceStats.bootcampUpcoming} 期筹备中`)}</small></em></span>
+            <span><CalendarDays aria-hidden="true" /><b>{practiceStats.workshopSessions}</b><em>{tr(language, "Workshops", "场工作坊")}<small>{tr(language, "More to come", "更多即将推出")}</small></em></span>
+          </div>
         </header>
         <div className="venture-grid practice-grid">
           {independentPractice.map((practice, index) => {
@@ -1380,14 +1469,14 @@ function Business({ language }: { language: Language }) {
                   <p>{language === "zh" ? practice.descriptionZh : practice.description}</p>
                   {index === 1 && (
                     <div className="practice-impact-badges" aria-label={tr(language, "Bootcamp delivery highlights", "训练营成果")}>
-                      <span><GraduationCap aria-hidden="true" /><b>2</b>{tr(language, "Cohorts", "期训练营")}</span>
+                      <span><GraduationCap aria-hidden="true" /><b>{practiceStats.bootcampCohorts}</b>{tr(language, "Cohorts", "期训练营")}</span>
                     </div>
                   )}
                   {index === 2 && (
                     <div className="practice-impact-badges" aria-label={tr(language, "Workshop delivery highlights", "工作坊成果")}>
-                      <span><CalendarDays aria-hidden="true" /><b>4</b>{tr(language, "Sessions", "场")}</span>
-                      <span><Users aria-hidden="true" /><b>25</b>{tr(language, "Participants", "位参与者")}</span>
-                      <span className="rating"><Star aria-hidden="true" /><b>4.45/5</b>{tr(language, "Rating", "评分")}</span>
+                      <span><CalendarDays aria-hidden="true" /><b>{practiceStats.workshopSessions}</b>{tr(language, "Sessions", "场")}</span>
+                      <span><Users aria-hidden="true" /><b>{practiceStats.workshopParticipants}</b>{tr(language, "Participants", "位参与者")}</span>
+                      <span className="rating"><Star aria-hidden="true" /><b>{practiceStats.workshopRating}</b>{tr(language, "Rating", "评分")}</span>
                     </div>
                   )}
                   <ProjectVisitLink href={practice.href}>{language === "zh" ? practice.linkLabelZh : practice.linkLabel} <ExternalLink aria-hidden="true" size={14} /></ProjectVisitLink>
@@ -1398,67 +1487,16 @@ function Business({ language }: { language: Language }) {
           })}
         </div>
       </section>
-       <section className="collaborative-section" aria-labelledby="collaborative-title">
-        <header className="ventures-heading">
-          <span>{tr(language, "Collaborative Businesses", "合作创业项目")}</span>
-          <h2 className="section-heading" id="collaborative-title">{tr(language, "Businesses built together.", "与伙伴一起建设的项目。")}</h2>
-        </header>
-        <div className="venture-family-group">
-          <header className="venture-group-heading">
-            <span><House aria-hidden="true" /> {tr(language, "Family-focused projects", "以家庭为单位的项目")}</span>
-            <h3>Home Studio</h3>
-            <p>{tr(language, "Projects created around the everyday needs and possibilities of home life.", "围绕家庭生活中的日常需求与可能性开展的项目。")}</p>
-          </header>
-          <div className="venture-grid">
-            <CollaborativeVentureCard venture={ventures[0]} index={0} language={language} />
-            <article className="auraflow-card">
-              <div className="venture-preview venture-placeholder-preview auraflow-preview">
-                <Image
-                  src="/assets/auraflow-logo.svg"
-                  alt={tr(language, "AuraFlow temporary logo", "AuraFlow 临时标志")}
-                  width={720}
-                  height={250}
-                  sizes="(max-width: 760px) 90vw, 480px"
-                />
-              </div>
-              <div className="venture-copy">
-                <p className="venture-role">{tr(language, "Home Studio · Launched", "Home Studio · 已启动")}</p>
-                <h4>AuraFlow</h4>
-                <p>
-                  {tr(
-                    language,
-                    "A home-focused IoT project bringing hardware and software together. The project has now officially launched.",
-                    "一个面向家庭场景、结合软硬件的 IoT 智能项目。项目现已正式启动。",
-                  )}
-                </p>
-                <div className="venture-status-pill">
-                  <Rocket aria-hidden="true" />
-                  {tr(language, "Project launched", "项目已启动")}
-                </div>
-                <blockquote className="venture-testimonial auraflow-testimonial">
-                  <span>{tr(language, "AuraFlow Project Manager Feedback", "AuraFlow 项目经理评价")}</span>
-                  <p>
-                    {tr(
-                      language,
-                      "“Highly dependable, inspiring immediate trust and a strong sense of collaborative fit.”",
-                      "“就觉得挺靠谱的，也非常有眼缘。”",
-                    )}
-                  </p>
-                </blockquote>
-              </div>
-            </article>
-          </div>
-        </div>
-        <div className="venture-other-group">
-          <header className="venture-group-heading compact">
-            <span>{tr(language, "Startup Project", "创业项目")}</span>
-          </header>
-          <div className="venture-grid venture-grid-single">
-            <CollaborativeVentureCard venture={ventures[1]} index={1} language={language} />
-          </div>
+      <section className="business-faq" aria-labelledby="business-faq-partnership-title" hidden={view !== "business"}>
+        <p className="page-pill">FAQ</p>
+        <h2 className="section-heading" id="business-faq-partnership-title">{tr(language, "Building businesses together", "一起建设商业项目")}</h2>
+        <div>
+          {businessFaq.map((item) => (
+            <details key={item.q}><summary>{tr(language, item.q, item.qZh)}</summary><p>{tr(language, item.a, item.aZh)}</p></details>
+          ))}
         </div>
       </section>
-      <section className="business-faq" aria-labelledby="business-faq-title">
+      <section className="business-faq" aria-labelledby="business-faq-title" hidden={view !== "services"}>
         <p className="page-pill">FAQ</p>
         <h2 className="section-heading" id="business-faq-title">{tr(language, "Practical AI learning and collaboration", "实用 AI 学习与合作")}</h2>
         <div>
