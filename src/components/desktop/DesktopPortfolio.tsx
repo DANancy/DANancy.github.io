@@ -57,7 +57,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { businessFaq, businessOpportunities, eventShortcut, independentPractice, practiceStats, isEventPast, mapEvent, navigation, projects, ventures, type DesktopSection, type Venture } from "@/data/desktop";
+import { businessFaq, businessOpportunities, eventShortcut, independentPractice, practiceStats, isEventPast, mapEvent, navigation, navNewBadge, projects, ventures, type DesktopSection, type Venture } from "@/data/desktop";
 import characterImage from "@/assets/web/yangyang-character.webp";
 import aboutCharacter from "@/assets/web/character-about.png";
 import workCharacter from "@/assets/web/character-work.png";
@@ -132,14 +132,17 @@ const navIcons = {
 };
 type Language = "en" | "zh";
 
-// Whether the Community event has ended: the static HTML uses the build time, the browser re-checks with its own clock.
+// Whether a date (end of day, Melbourne) has passed: the static HTML uses the build time, the browser re-checks with its own clock.
 const noSubscribe = () => () => {};
-function useMapEventIsPast() {
+function useDateIsPast(date: string) {
   return useSyncExternalStore(
     noSubscribe,
-    () => isEventPast(mapEvent.date, Date.now()),
-    () => isEventPast(mapEvent.date, Number(process.env.BUILD_TIME) || Date.now()),
+    () => isEventPast(date, Date.now()),
+    () => isEventPast(date, Number(process.env.BUILD_TIME) || Date.now()),
   );
+}
+function useMapEventIsPast() {
+  return useDateIsPast(mapEvent.date);
 }
 const languageStorageKey = "portfolio-language";
 const focusReturnStorageKey = "portfolio-focus-return";
@@ -880,6 +883,7 @@ function Overview({
   language: Language;
 }) {
   const eventIsPast = useMapEventIsPast();
+  const showNewBadge = !useDateIsPast(navNewBadge?.until ?? "1970-01-01");
   return (
     <div className="overview-content">
       <h1>
@@ -934,6 +938,7 @@ function Overview({
       >
         {navigation.map((item) => {
           const Icon = navIcons[item.id];
+          const isNew = showNewBadge && item.id === navNewBadge?.section;
           return (
             <Link
               key={item.id}
@@ -943,7 +948,8 @@ function Overview({
               <span className={`nav-icon ${item.tone}`} aria-hidden="true">
                 <Icon size={24} />
               </span>
-              <b>{language === "zh" ? item.labelZh : item.label}</b>
+              {isNew && <span className="nav-new-badge" aria-hidden="true">{tr(language, "New", "上新啦")}<span className="nav-new-sparkle">✨</span></span>}
+              <b>{language === "zh" ? item.labelZh : item.label}{isNew && <span className="visually-hidden">{tr(language, " (new)", "（有更新）")}</span>}</b>
             </Link>
           );
         })}

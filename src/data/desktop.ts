@@ -221,6 +221,9 @@ export const eventShortcut: { anchor:string; upcoming:{ label:string; labelZh:st
   past:{ label:"Latest event", labelZh:"最新活动" },
 };
 
+// "New" badge on one home-page section tile, shown until the end of `until` (Melbourne time); null for none.
+export const navNewBadge: { section: Exclude<DesktopSection, "overview">; until: string } | null = { section: "business", until: "2027-01-18" };
+
 export const navigation: { id:Exclude<DesktopSection,"overview">; label:string; labelZh:string; tone:string }[] = [
   {id:"about",label:"About",labelZh:"关于我",tone:"mint"},{id:"work",label:"Work",labelZh:"工作",tone:"amber"},{id:"business",label:"Business",labelZh:"业务与创业",tone:"pink"},{id:"community",label:"Community",labelZh:"社区",tone:"cyan"},
   {id:"fun",label:"Just for fun",labelZh:"兴趣",tone:"yellow"},{id:"links",label:"Connect",labelZh:"联系与链接",tone:"purple"},
