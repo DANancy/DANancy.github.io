@@ -1331,7 +1331,7 @@
   }
   .overview-window{display:flex;flex-direction:column;overflow:hidden}
   .overview-window>.overview-content{
-    flex:1 1 auto;justify-content:center;padding-block:3.5rem 4.75rem
+    flex:1 1 auto;justify-content:safe center;padding-block:3.5rem 4.75rem
   }
   .section-window{
     overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain
@@ -1416,7 +1416,7 @@
   }
   .overview-window{display:flex;flex-direction:column;overflow:hidden}
   .overview-window>.overview-content{
-    flex:1 1 auto;justify-content:center;padding-block:3rem 4.5rem
+    flex:1 1 auto;justify-content:safe center;padding-block:3rem 4.5rem
   }
   .section-window{
     overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain
@@ -2392,10 +2392,11 @@
 }
 
 /* Balance Home vertically across iPad portrait and landscape sizes. */
+/* "safe": when Home is taller than its window, align to the top instead of overflowing above the scroll start. */
 @media(min-width:761px) and (max-width:1180px){
   .desktop-shell[data-section=overview] .overview-window>.overview-content{
     flex:1 1 auto;
-    justify-content:center;
+    justify-content:safe center;
     min-height:0;
     padding:clamp(3rem,7dvh,4.75rem) 1.5rem clamp(5rem,9dvh,6.5rem);
   }
@@ -2410,7 +2411,7 @@
 @media(min-width:1181px){
   .desktop-shell[data-section=overview] .overview-window>.overview-content{
     flex:1 1 auto;
-    justify-content:center;
+    justify-content:safe center;
     min-height:0;
     padding:clamp(4rem,8dvh,6rem) 2rem clamp(5.5rem,10dvh,7rem);
   }
