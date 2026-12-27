@@ -91,6 +91,7 @@ import huTouchUIImage from "@/assets/friends/hutouchui.jpg";
 import kenChenImage from "@/assets/optimized/ken-chen.webp";
 import xiangyuzhouImage from "@/assets/friends/xiangyuzhou-portfolio.jpg";
 import pingchengTechImage from "@/assets/friends/pingcheng-tech.jpg";
+import skyNovaImage from "@/assets/friends/sky-nova.jpg";
 import gulaAppIcon from "@/assets/friends/gula-app-icon.jpg";
 import ellaLiuPortfolioImage from "@/assets/friends/ella-liu-portfolio.jpg";
 import chlorophyllLearnImage from "@/assets/friends/chlorophyll-learn.jpg";
@@ -3643,6 +3644,21 @@ function friendLinks(language: Language) {
       href: "https://www.pingchengtech.com",
       actionLabel: tr(language, "Visit website", "访问网站"),
       image: pingchengTechImage,
+      icon: Globe2,
+    },
+    {
+      group: "tools" as const,
+      title: "Sky Nova",
+      kind: tr(language, "AI agents & software", "智能体与软件开发"),
+      description: tr(
+        language,
+        "A Melbourne technology company building custom AI agents, software systems, and workflow automation for businesses.",
+        "一家墨尔本的科技公司，为企业定制 AI 智能体、软件系统与流程自动化方案。",
+      ),
+      href: "https://ai.skynova.com.au/",
+      actionLabel: tr(language, "Visit website", "访问网站"),
+      image: skyNovaImage,
+      coverMode: "screenshot" as const,
       icon: Globe2,
     },
     {
